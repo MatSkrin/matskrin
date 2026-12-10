@@ -12,7 +12,7 @@ Dokter umum di puskesmas dan klinik yang menemui ibu hamil saat pemeriksaan ante
 
 Pengguna sekunder: dokter jaga IGD yang menerima ibu hamil atau nifas dengan sesak, nyeri dada, atau berdebar, serta bidan dan tenaga kesehatan lain yang perlu tahu kapan harus waspada.
 
-_Belum dikonfirmasi: apakah mahasiswa kedokteran, dokter internsip, atau PPDS juga sasaran utama._
+Bukan sasaran: mahasiswa kedokteran dan PPDS. Kedalaman materi tidak diarahkan ke mereka.
 
 ## Product Purpose
 
@@ -37,6 +37,7 @@ Materi berbahasa Indonesia yang disusun dari buku ajar COHARD-PH (Departemen Kar
 - **Skor Risiko**: mWHO 2.0 (ESC 2025) dan CARPREG II. ZAHARA tidak dipakai. NT-proBNP tanpa titik potong.
 - Situs statis (Vite + React + TypeScript, HashRouter) di GitHub Pages; tanpa backend, tanpa akun.
 - Alat bantu edukasi, tidak menggantikan penilaian klinis; peringatan ini harus tetap tampil.
+- _Belum diputuskan: apakah app harus tetap berjalan saat sinyal lemah atau offline._
 
 ### Terminologi baku
 
@@ -48,6 +49,7 @@ Materi berbahasa Indonesia yang disusun dari buku ajar COHARD-PH (Departemen Kar
 ## Brand Commitments
 
 - Nama: **MatSkrin** (header "**Mat**Skrin"), logo hati + ♀ (`src/components/Logo.tsx`, `public/favicon.svg`, `scripts/app-icon.svg`).
+- Logo COHARD-PH ditampilkan sebagai identitas institusi. Berkas logonya belum ada di repo dan harus disediakan Faiz; jangan dibuat ulang. Logo RSUP Dr. Sardjito dan UGM tidak dipakai.
 - Pemegang hak cipta ditulis "COHARD-PH, Departemen Kardiologi dan Kedokteran Vaskular, RSUP Dr. Sardjito/FK-KMK UGM", bukan nama pribadi. Kode MIT, konten CC BY-NC-SA 4.0.
 - Tidak mengklaim "disusun oleh spesialis".
 - Suara: bahasa Indonesia formal, langsung, tidak terdengar seperti tulisan AI (hindari ";" berlebih dan pola "X adalah Y... namun Y bukan Z").
