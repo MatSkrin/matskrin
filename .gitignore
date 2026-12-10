@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Claude Code (setelan pribadi per mesin)
+.claude/settings.local.json

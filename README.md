@@ -33,6 +33,18 @@ Push ke `main` akan membangun dan menerbitkan ke GitHub Pages lewat `.github/wor
 
 Alat bantu edukasi; tidak menggantikan penilaian klinis.
 
+## Skill desain untuk Claude Code
+
+`.claude/settings.json` mendaftarkan tiga plugin desain frontend. Claude Code menawarkan pemasangannya saat folder ini dibuka dan dipercaya (atau jalankan `/plugin` lalu pasang dari daftar).
+
+| Plugin | Sumber | Lisensi | Contoh perintah |
+|---|---|---|---|
+| Impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | `/impeccable critique halaman checklist` |
+| Emil Kowalski skills | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | `/emil:review-animations` |
+| unslop (Damir Sokolovsky) | [heydamir/unslop](https://github.com/heydamir/unslop) | CC BY 4.0 | `/unslop halaman beranda` |
+
+Plugin tidak disalin ke repo ini; Claude Code mengunduhnya langsung dari sumbernya.
+
 ## Lisensi
 
 Hak cipta © 2026 COHARD-PH, Departemen Kardiologi dan Kedokteran Vaskular, RSUP Dr. Sardjito/FK-KMK UGM.
