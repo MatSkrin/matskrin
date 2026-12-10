@@ -2,6 +2,11 @@ import { Children, cloneElement, isValidElement, useCallback, useEffect, useId, 
 import { createPortal } from 'react-dom'
 import { ISTILAH, kunciIstilah, pecahIstilah } from '@/data/istilah'
 
+// Waktu terakhir sebuah penjelasan istilah ditutup. Bila istilah lain dibuka tak lama sesudahnya
+// (pengguna menyusuri teks), penjelasan berikutnya tampil langsung tanpa animasi masuk.
+let terakhirTutup = 0
+let jumlahTerbuka = 0
+
 /**
  * Istilah dengan penjelasan: muncul langsung saat disorot (desktop) atau diketuk (ponsel),
  * menggantikan tooltip bawaan browser (`title`) yang lambat dan memunculkan kursor "?".
@@ -9,7 +14,7 @@ import { ISTILAH, kunciIstilah, pecahIstilah } from '@/data/istilah'
 export function Istilah({ k, children }: { k: string; children?: ReactNode }) {
   const data = ISTILAH[k] ?? ISTILAH[kunciIstilah(k) ?? '']
   const [buka, setBuka] = useState(false)
-  const [pos, setPos] = useState<{ left: number; top: number; bawah: boolean } | null>(null)
+  const [pos, setPos] = useState<{ left: number; top: number; bawah: boolean; instan: boolean } | null>(null)
   const ref = useRef<HTMLSpanElement>(null)
   const popRef = useRef<HTMLSpanElement>(null)
   const tutupT = useRef<number>(undefined)
@@ -29,7 +34,7 @@ export function Istilah({ k, children }: { k: string; children?: ReactNode }) {
     const w = Math.min(320, window.innerWidth - 24)
     const left = Math.max(12, Math.min(r.left + r.width / 2 - w / 2, window.innerWidth - w - 12))
     const bawah = r.top < 200
-    setPos({ left, top: bawah ? r.bottom + 8 : r.top - 8, bawah })
+    setPos({ left, top: bawah ? r.bottom + 8 : r.top - 8, bawah, instan: jumlahTerbuka > 0 || performance.now() - terakhirTutup < 300 })
   }, [buka])
 
   useEffect(() => {
@@ -39,6 +44,7 @@ export function Istilah({ k, children }: { k: string; children?: ReactNode }) {
       if (!ref.current?.contains(t) && !popRef.current?.contains(t)) tutup()
     }
     const esc = (e: KeyboardEvent) => e.key === 'Escape' && tutup()
+    jumlahTerbuka++
     document.addEventListener('pointerdown', luar)
     document.addEventListener('keydown', esc)
     window.addEventListener('scroll', tutup, { passive: true, capture: true })
@@ -48,6 +54,8 @@ export function Istilah({ k, children }: { k: string; children?: ReactNode }) {
       document.removeEventListener('keydown', esc)
       window.removeEventListener('scroll', tutup, { capture: true })
       window.removeEventListener('resize', tutup)
+      jumlahTerbuka--
+      terakhirTutup = performance.now()
     }
   }, [buka, tutup])
 
@@ -95,7 +103,7 @@ export function Istilah({ k, children }: { k: string; children?: ReactNode }) {
             ref={popRef}
             id={id}
             role="tooltip"
-            className={`istilah-pop ${pos.bawah ? 'bawah' : ''}`}
+            className={`istilah-pop${pos.bawah ? ' bawah' : ''}${pos.instan ? ' instan' : ''}`}
             style={{ left: pos.left, top: pos.top }}
             onMouseEnter={tahan}
             onMouseLeave={tundaTutup}

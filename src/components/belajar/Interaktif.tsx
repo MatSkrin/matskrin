@@ -47,7 +47,7 @@ export function TanggaMWHO({ data, sumber }: { data: BarisMWHO[]; sumber: string
               document.getElementById(`${id}-t${n}`)?.focus()
             }}
             className={cn(
-              'flex cursor-pointer flex-col items-center justify-end rounded-t-lg border-0 pb-2 font-[inherit] text-sm font-semibold text-white transition-[filter,box-shadow] sm:text-base',
+              'flex cursor-pointer flex-col items-center justify-end rounded-t-lg border-0 pb-2 font-[inherit] text-sm font-semibold text-white transition-[filter,box-shadow] duration-150 ease-out sm:text-base',
               i === k ? 'ring-[3px] ring-ink ring-offset-2 ring-offset-bg' : 'saturate-[.85] hover:saturate-100',
             )}
             style={{ background: WARNA[k], height: `${48 + k * 22}px` }}

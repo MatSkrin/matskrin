@@ -153,7 +153,7 @@ export default function DaftarModul() {
                         : `${b.kartu.length} subbab`}
                       <ChevronDown
                         className={cn(
-                          "size-4 transition-transform",
+                          "size-4 transition-transform duration-200 ease-[var(--ease-out)]",
                           terbuka && "rotate-180",
                         )}
                         aria-hidden
