@@ -21,7 +21,7 @@ export function Kuis({ soal }: { soal: Soal[] }) {
           const sudah = pilih !== undefined
           return (
             <li key={s.id} className="rounded-card border border-line bg-bg p-4 sm:p-5">
-              <p className="m-0 text-xs font-bold text-accent">Soal {n + 1}</p>
+              <p className="m-0 text-xs font-semibold text-accent">Soal {n + 1}</p>
               {s.kasus && (
                 <p className="mt-1 mb-2">
                   <TeksSitasi>{s.kasus}</TeksSitasi>
@@ -47,7 +47,7 @@ export function Kuis({ soal }: { soal: Soal[] }) {
                         sudah && !ini && !kunci && 'border-line opacity-60',
                       )}
                     >
-                      <span className="mt-0.5 font-bold text-muted">{String.fromCharCode(65 + k)}.</span>
+                      <span className="mt-0.5 font-semibold text-muted">{String.fromCharCode(65 + k)}.</span>
                       <span className="flex-1">
                         <TeksJudul>{o}</TeksJudul>
                       </span>
@@ -59,7 +59,7 @@ export function Kuis({ soal }: { soal: Soal[] }) {
               </div>
               {sudah && (
                 <div className="mt-3 rounded-lg bg-surface p-3 text-[0.95rem]" aria-live="polite">
-                  <p className={cn('m-0 font-bold', pilih === s.benar ? 'text-ok' : 'text-accent')}>
+                  <p className={cn('m-0 font-semibold', pilih === s.benar ? 'text-ok' : 'text-accent')}>
                     {pilih === s.benar ? 'Tepat.' : `Kurang tepat. Jawaban: ${String.fromCharCode(65 + s.benar)}.`}
                   </p>
                   <p className="m-0 mt-1">

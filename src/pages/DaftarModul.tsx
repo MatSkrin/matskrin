@@ -114,7 +114,7 @@ export default function DaftarModul() {
                       className="flex flex-1 flex-col gap-1 px-4 pt-3.5 pb-3 sm:pt-4 text-ink no-underline"
                     >
                       <span className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold text-accent">
+                        <span className="text-xs font-semibold text-accent">
                           Bab {b.nomor}
                         </span>
                         {tuntas && (

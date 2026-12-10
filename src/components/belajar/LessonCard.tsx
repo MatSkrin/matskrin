@@ -36,7 +36,7 @@ export function LessonCard({
         {nomor && (
           <span
             className={cn(
-              'mt-0.5 inline-flex h-7 min-w-11 shrink-0 items-center justify-center rounded-md px-2 text-xs font-bold',
+              'mt-0.5 inline-flex h-7 min-w-11 shrink-0 items-center justify-center rounded-md px-2 text-xs font-semibold',
               selesai ? 'bg-ok text-white' : 'bg-accent-soft text-accent',
             )}
           >
