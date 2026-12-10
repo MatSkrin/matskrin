@@ -57,7 +57,7 @@
 .pager-kartu:active { transform: scale(0.98); }
 .pager-kartu:hover { border-color: var(--accent); }
 .pager-kartu.kanan { justify-content: flex-end; text-align: right; grid-column: 2; }
-.pager-kartu small { display: block; font-size: 0.75rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
+.pager-kartu small { display: block; font-size: 0.8rem; font-weight: 500; color: var(--accent); }
 .pager-kartu svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--muted); }
 
 /* Sidebar kartu disembunyikan ≤ 960px oleh index.css; di sana daftar kartu dibuka lewat tombol melayang. */
@@ -100,7 +100,7 @@
 .jh-panel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .jh-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; min-width: 0; }
 .jh-panel.hamil { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
-.jh-judul { margin: 0 0 4px; font-size: 0.85rem; font-weight: 700; }
+.jh-judul { margin: 0 0 4px; font-size: 0.85rem; font-weight: 600; }
 .jh-judul span { color: var(--muted); font-weight: 500; }
 .jh-visual { height: 180px; display: flex; align-items: center; justify-content: center; }
 .jh-jantung { display: block; transition: width 200ms var(--ease-out); }
@@ -110,7 +110,7 @@
 .jh-ventrikel.jalan { animation-name: jh-ventrikel; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
 @keyframes jh-atrium { 0%, 100% { transform: scale(1); } 10% { transform: scale(0.9); } 22% { transform: scale(1); } }
 @keyframes jh-ventrikel { 0%, 18% { transform: scale(1); } 34% { transform: scale(0.86, 0.84); } 52%, 100% { transform: scale(1); } }
-.jh-label { fill: #fff; font-size: 13px; font-weight: 700; text-anchor: middle; pointer-events: none; }
+.jh-label { fill: #fff; font-size: 13px; font-weight: 600; text-anchor: middle; pointer-events: none; }
 .jh-label.kecil { font-size: 10px; }
 .jh-vki { transition: d 250ms var(--ease-out); }
 .jh-aliran { display: block; width: 100%; height: 22px; margin: 4px 0 8px; }
@@ -121,7 +121,7 @@
 .jh-angka { display: grid; gap: 8px; margin: 0; }
 .jh-angka > div { position: relative; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 0.82rem; padding-bottom: 4px; }
 .jh-angka dt { color: var(--muted); }
-.jh-angka dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.jh-angka dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
 .jh-angka dd small { font-weight: 500; color: var(--muted); }
 .jh-bar { position: absolute; left: 0; bottom: 0; height: 3px; border-radius: 999px; background: var(--accent); opacity: 0.6; transition: width 200ms var(--ease-out); }
 .jh-slider { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; margin: 14px 0 10px; font-size: 0.88rem; font-weight: 600; }
@@ -148,7 +148,7 @@
 .ke-checklist-ikon svg { width: 22px; height: 22px; }
 .ke-checklist-teks { flex: 1; min-width: 0; }
 .ke-checklist-teks p { margin: 0; font-size: 0.9rem; color: var(--muted); }
-.ke-checklist-teks .ke-checklist-judul { font-weight: 700; color: var(--ink); font-size: 0.95rem; }
+.ke-checklist-teks .ke-checklist-judul { font-weight: 600; color: var(--ink); font-size: 0.95rem; }
 .prose .ke-checklist-tombol, .ke-checklist-tombol { display: inline-flex; align-items: center; gap: 6px; flex: none; padding: 8px 14px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; font-size: 0.88rem; text-decoration: none; }
 .ke-checklist-tombol svg { width: 16px; height: 16px; }
 .ke-checklist-tombol:hover { filter: brightness(1.08); }
@@ -160,7 +160,7 @@
 /* Bagian di daftar modul */
 .bagian-modul { margin-top: 1.75rem; }
 .bagian-judul { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 1.1rem; }
-.bagian-nomor { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
+.bagian-nomor { font-size: 0.85rem; font-weight: 500; color: var(--accent); }
 
 /* Ilustrasi interaktif (<figure> tanpa kelas .gambar) selebar tabel: hapus margin bawaan peramban. */
 .prose figure { margin-inline: 0; }
@@ -168,7 +168,7 @@
 
 /* Nomor sub-subbab (x.y.z) sebagai lencana */
 .prose h3.sub-bernomor { display: flex; align-items: baseline; gap: 0.6rem; }
-.nomor-sub { flex-shrink: 0; display: inline-block; padding: 0.1em 0.5em; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-size: 0.88em; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+.nomor-sub { flex-shrink: 0; display: inline-block; padding: 0.1em 0.5em; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-size: 0.88em; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* Rujukan silang di teks (Bab n, Tabel x.y, Gambar x.y) */
 .prose a.rujuk { color: var(--accent); text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
