@@ -47,7 +47,7 @@ export function TanggaMWHO({ data, sumber }: { data: BarisMWHO[]; sumber: string
               document.getElementById(`${id}-t${n}`)?.focus()
             }}
             className={cn(
-              'flex cursor-pointer flex-col items-center justify-end rounded-t-lg border-0 pb-2 font-[inherit] text-sm font-bold text-white transition-all sm:text-base',
+              'flex cursor-pointer flex-col items-center justify-end rounded-t-lg border-0 pb-2 font-[inherit] text-sm font-semibold text-white transition-[filter,box-shadow] sm:text-base',
               i === k ? 'ring-[3px] ring-ink ring-offset-2 ring-offset-bg' : 'saturate-[.85] hover:saturate-100',
             )}
             style={{ background: WARNA[k], height: `${48 + k * 22}px` }}
@@ -69,11 +69,11 @@ export function TanggaMWHO({ data, sumber }: { data: BarisMWHO[]; sumber: string
         style={{ borderColor: WARNA[i] }}
       >
         <div>
-          <p className="m-0 text-xs font-bold text-muted">Contoh kondisi (kelas {b.kelas})</p>
+          <p className="m-0 text-xs font-semibold text-muted">Contoh kondisi (kelas {b.kelas})</p>
           <Butir teks={b.contoh} className="m-0 mt-1 text-[0.95rem]" />
         </div>
         <div>
-          <p className="m-0 text-xs font-bold text-muted">Implikasi pelayanan</p>
+          <p className="m-0 text-xs font-semibold text-muted">Implikasi pelayanan</p>
           <Butir teks={b.implikasi} className="m-0 mt-1 text-[0.95rem]" />
         </div>
       </div>
@@ -97,7 +97,7 @@ export function TabelMWHO({ data }: { data: BarisMWHO[] }) {
       <tbody>
         {data.map((d) => (
           <tr key={d.kelas}>
-            <td className="font-bold whitespace-nowrap">{d.kelas}</td>
+            <td className="font-semibold whitespace-nowrap">{d.kelas}</td>
             <td><Butir teks={d.contoh} /></td>
             <td><Butir teks={d.implikasi} /></td>
           </tr>
@@ -134,7 +134,7 @@ export function SkorCarpreg({ data, sumber }: { data: SkorRisiko[]; sumber: stri
         />
         <output htmlFor={id} className="min-w-24 text-right" aria-live="polite">
           <span className="block text-xs text-muted">Skor {d.skor}</span>
-          <span className="text-2xl font-bold text-accent">{d.risiko}%</span>
+          <span className="text-2xl font-semibold text-accent">{d.risiko}%</span>
         </output>
       </div>
       <div className="mt-4 flex h-24 items-end gap-2" aria-hidden>
