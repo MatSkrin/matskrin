@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "extraKnownMarketplaces": {
+    "impeccable": {
+      "source": { "source": "github", "repo": "pbakaus/impeccable" }
+    },
+    "emilkowalski": {
+      "source": { "source": "github", "repo": "emilkowalski/skills" }
+    },
+    "heydamir": {
+      "source": { "source": "github", "repo": "heydamir/unslop" }
+    }
+  },
+  "enabledPlugins": {
+    "impeccable@impeccable": true,
+    "emil@emilkowalski": true,
+    "unslop@heydamir": true
+  }
+}
