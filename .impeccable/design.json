@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T06:30:00Z",
+  "title": "Design System: MatSkrin",
+  "extensions": {
+    "colorMeta": {
+      "rose": {
+        "role": "primary",
+        "displayName": "Mawar",
+        "canonical": "#b2384a",
+        "tonalRamp": [
+          "#3a1218",
+          "#5c1c26",
+          "#862a38",
+          "#b2384a",
+          "#cf6676",
+          "#e39aa2",
+          "#f3c9cd",
+          "#fbeff1"
+        ]
+      },
+      "clinical-green": {
+        "role": "secondary",
+        "displayName": "Hijau Klinis",
+        "canonical": "#276b4d",
+        "tonalRamp": [
+          "#0f2a1e",
+          "#18402e",
+          "#205a40",
+          "#276b4d",
+          "#3f9070",
+          "#6fcf9f",
+          "#c3e6d3",
+          "#eef5f1"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Kertas",
+        "canonical": "#fbf8f6",
+        "tonalRamp": [
+          "#171315",
+          "#211b1e",
+          "#3a3135",
+          "#6b6165",
+          "#a99ea2",
+          "#e8e0dc",
+          "#f4efec",
+          "#fbf8f6"
+        ]
+      },
+      "cohard-navy": {
+        "role": "brand-asset",
+        "displayName": "Biru COHARD-PH",
+        "canonical": "#0F4392"
+      },
+      "cohard-red": {
+        "role": "brand-asset",
+        "displayName": "Merah COHARD-PH",
+        "canonical": "#FF4949"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Judul beranda saja."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Judul halaman dan bab."
+      },
+      "result-number": {
+        "displayName": "Angka hasil",
+        "purpose": "Skor dan angka hasil kalkulator."
+      }
+    },
+    "shadows": [
+      {
+        "name": "float-low",
+        "value": "0 4px 14px rgba(0,0,0,0.08)",
+        "purpose": "Tombol langkah checklist di ponsel."
+      },
+      {
+        "name": "popover",
+        "value": "0 10px 28px rgba(0,0,0,0.15)",
+        "purpose": "Daftar isi ponsel, popover sitasi dan istilah."
+      },
+      {
+        "name": "triage-sticky",
+        "value": "0 -8px 0 0 var(--bg), 0 0 0 1px var(--bg), 0 8px 24px rgb(0 0 0 / 0.12)",
+        "purpose": "Bilah triase yang menempel."
+      }
+    ],
+    "motion": [
+      {
+        "name": "hover-quick",
+        "value": "0.15s ease",
+        "purpose": "Garis dan angkat kartu saat disorot."
+      },
+      {
+        "name": "data-change",
+        "value": "0.3s",
+        "purpose": "Perubahan lebar batang dan ukuran ilustrasi."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tab-bar",
+        "value": "640px"
+      },
+      {
+        "name": "calc-stack",
+        "value": "800px"
+      },
+      {
+        "name": "sidebar-hide",
+        "value": "960px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Tombol utama",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Aksi utama halaman.",
+      "html": "<button class=\"ds-btn\">Hitung risiko</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;height:40px;padding:0 16px;border:1px solid transparent;border-radius:8px;background:var(--accent,#b2384a);color:var(--on-accent,#fff);font:600 .875rem 'Geist Variable',system-ui,sans-serif;cursor:pointer}.ds-btn:hover{opacity:.9}.ds-btn:focus-visible{outline:2px solid var(--accent,#b2384a);outline-offset:2px}.ds-btn:active{opacity:.8}"
+    },
+    {
+      "name": "Tombol outline",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Aksi kedua.",
+      "html": "<button class=\"ds-btn-o\">Lihat sumber</button>",
+      "css": ".ds-btn-o{display:inline-flex;align-items:center;height:40px;padding:0 16px;border:1px solid var(--line,#e8e0dc);border-radius:8px;background:var(--surface,#fff);color:var(--ink,#1f1a1c);font:600 .875rem 'Geist Variable',system-ui,sans-serif;cursor:pointer}.ds-btn-o:hover{border-color:var(--accent,#b2384a);color:var(--accent,#b2384a)}.ds-btn-o:focus-visible{outline:2px solid var(--accent,#b2384a);outline-offset:2px}.ds-btn-o:active{opacity:.85}"
+    },
+    {
+      "name": "Kartu",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Kartu menu dan bab.",
+      "html": "<a class=\"ds-card\" href=\"#\"><h2>Modul</h2><p>15 bab pelajaran interaktif.</p><span>Buka modul</span></a>",
+      "css": ".ds-card{display:block;background:var(--surface,#fff);border:1px solid var(--line,#e8e0dc);border-radius:12px;padding:24px;color:var(--ink,#1f1a1c);text-decoration:none;font-family:'Geist Variable',system-ui,sans-serif;transition:border-color .15s,transform .15s}.ds-card h2{margin:0 0 .4em;font-size:1.25rem}.ds-card p{color:var(--muted,#6b6165);margin:0 0 1em}.ds-card span{color:var(--accent,#b2384a);font-weight:600}.ds-card:hover{border-color:var(--accent,#b2384a);transform:translateY(-2px)}.ds-card:focus-visible{outline:2px solid var(--accent,#b2384a);outline-offset:2px}.ds-card:active{transform:none}"
+    },
+    {
+      "name": "Tag kelas mWHO",
+      "kind": "chip",
+      "refersTo": "chip-class",
+      "description": "Kelas risiko mWHO.",
+      "html": "<span class=\"ds-tag ds-tag-iii\">Kelas III</span>",
+      "css": ".ds-tag{font:.78rem 'Geist Variable',system-ui,sans-serif;padding:2px 8px;border-radius:999px;border:1px solid var(--line,#e8e0dc)}.ds-tag-iii{color:var(--accent,#b2384a);background:var(--accent-soft,#f7e6e8);border-color:transparent}"
+    },
+    {
+      "name": "Poin Klinis",
+      "kind": "custom",
+      "refersTo": "poin-klinis",
+      "description": "Kotak poin klinis di bab.",
+      "html": "<blockquote class=\"ds-poin\"><strong>Poin Klinis 5.1</strong> Sesak saat berbaring perlu dievaluasi.</blockquote>",
+      "css": ".ds-poin{margin:1.2em 0;padding:4px 20px;background:var(--poin-bg,#eef5f1);border-left:4px solid var(--poin-line,#276b4d);border-radius:0 12px 12px 0;color:var(--ink,#1f1a1c);font-family:'Geist Variable',system-ui,sans-serif;line-height:1.6}.ds-poin strong{color:var(--poin-line,#276b4d)}"
+    },
+    {
+      "name": "Bilah triase",
+      "kind": "custom",
+      "refersTo": "warning",
+      "description": "Pita hasil triase checklist.",
+      "html": "<div class=\"ds-triase\"><strong>Merah: rujuk segera</strong> <span>ke RS dengan SpJP</span></div>",
+      "css": ".ds-triase{display:flex;gap:12px;align-items:center;padding:10px 16px;border-radius:10px;background:#fdecea;color:#c0392b;border:1px solid #c0392b;font-family:'Geist Variable',system-ui,sans-serif}.ds-triase span{font-size:.9rem}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Buku Saku Klinik",
+    "overview": "MatSkrin terasa seperti buku saku yang rapi di saku jas dokter: kertas hangat, tinta gelap, satu warna mawar untuk menandai yang penting. Halaman modul mengutamakan bacaan yang tenang, sedangkan checklist dan skor risiko mengutamakan pindai cepat di samping pasien. Kedua sisi memakai bahan yang sama sehingga perpindahan dari belajar ke tindakan tidak terasa berganti aplikasi.\n\nWarna dipakai untuk makna, bukan hiasan. Mawar menandai aksi dan posisi, hijau klinis menandai Poin Klinis dan hasil aman, kuning dan merah hanya muncul di triase dan peringatan. Bayangan nyaris tidak ada; batas tipis (1px garis hangat) yang memisahkan bidang.",
+    "keyCharacteristics": [
+      "Kertas hangat (#fbf8f6) dengan kartu putih berbatas tipis, tanpa bayangan.",
+      "Satu aksen mawar; warna lain punya peran klinis yang tetap.",
+      "Geist untuk semua teks, angka hasil memakai angka tabular.",
+      "Mode gelap setara, bukan sekadar dibalik: setiap token punya pasangan gelap.",
+      "Ramah ponsel: bilah tab bawah, bilah triase dan ringkasan hasil yang menempel."
+    ],
+    "rules": [
+      {
+        "name": "The One Rose Rule",
+        "body": "Mawar adalah satu-satunya aksen antarmuka. Kalau sesuatu butuh perhatian tapi bukan aksi atau posisi, pakai tebal atau ukuran, bukan warna baru.",
+        "section": "colors"
+      },
+      {
+        "name": "The Triage Lock Rule",
+        "body": "Merah, kuning, dan hijau triase tidak dipakai untuk dekorasi atau kategori lain. Pembaca harus bisa menganggap warna itu selalu berarti tingkat kegawatan.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Judul dan label memakai sentence case. Huruf kapital semua hanya untuk singkatan.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Card Rule",
+        "body": "Kartu tidak pernah diberi bayangan. Interaksi ditunjukkan dengan garis berubah mawar dan naik 2px saat disorot.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** memakai token CSS (`var(--accent)`, `var(--line)`, dst.) atau padanan Tailwind (`bg-accent`, `border-line`), jangan hex lepas.",
+      "**Do** memberi setiap warna baru pasangan mode gelap dan memeriksa kontras ≥4,5:1.",
+      "**Do** memakai angka tabular untuk skor, persen, dan nilai klinis.",
+      "**Do** menghormati `prefers-reduced-motion` untuk setiap animasi.",
+      "**Do** menjaga tombol ≥40px di ponsel dan memeriksa tampilan di lebar 320px.",
+      "**Do** memakai berkas logo COHARD-PH apa adanya dari `public/brand/`."
+    ],
+    "donts": [
+      "**Don't** menambah aksen kedua atau gradasi dekoratif.",
+      "**Don't** memakai merah, kuning, atau hijau triase di luar triase dan peringatan.",
+      "**Don't** memberi bayangan pada kartu.",
+      "**Don't** menulis label dengan huruf kapital semua.",
+      "**Don't** menggambar ulang, memotong, atau mewarnai ulang logo COHARD-PH."
+    ]
+  }
+}
