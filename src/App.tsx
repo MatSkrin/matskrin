@@ -73,7 +73,7 @@ export default function App() {
       </main>
       <footer className="wrap footer">
         <p className="m-0">
-          Aplikasi ini digunakan untuk tenaga kesehatan, tidak menggantikan penilaian klinis, serta konsultasi oleh spesialis.
+          Ditujukan bagi tenaga kesehatan. Keputusan klinis tetap di tangan dokter yang memeriksa, dengan konsultasi dokter spesialis bila perlu.
         </p>
         <p className="footer-lisensi">
           © 2026 COHARD-PH, Departemen Kardiologi dan Kedokteran Vaskular, RSUP Dr. Sardjito/FK-KMK UGM. Konten:{' '}
