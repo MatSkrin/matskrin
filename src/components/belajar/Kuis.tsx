@@ -43,7 +43,7 @@ export function Kuis({ soal }: { soal: Soal[] }) {
                         'flex w-full items-start gap-2 rounded-lg border bg-surface px-3 py-2.5 text-left font-[inherit] text-[0.95rem] text-ink transition-colors',
                         !sudah && 'cursor-pointer border-line hover:border-accent',
                         kunci && 'border-ok bg-poin-bg',
-                        sudah && ini && !kunci && 'border-accent bg-accent-soft',
+                        sudah && ini && !kunci && 'border-[var(--red)] bg-[var(--red-bg)]',
                         sudah && !ini && !kunci && 'border-line opacity-60',
                       )}
                     >
@@ -52,14 +52,14 @@ export function Kuis({ soal }: { soal: Soal[] }) {
                         <TeksJudul>{o}</TeksJudul>
                       </span>
                       {kunci && <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-ok" aria-label="Jawaban benar" />}
-                      {sudah && ini && !kunci && <XCircle className="mt-0.5 size-5 shrink-0 text-accent" aria-label="Jawaban Anda" />}
+                      {sudah && ini && !kunci && <XCircle className="mt-0.5 size-5 shrink-0 text-[var(--red)]" aria-label="Jawaban Anda" />}
                     </button>
                   )
                 })}
               </div>
               {sudah && (
                 <div className="mt-3 rounded-lg bg-surface p-3 text-[0.95rem]" aria-live="polite">
-                  <p className={cn('m-0 font-bold', pilih === s.benar ? 'text-ok' : 'text-accent')}>
+                  <p className={cn('m-0 font-bold', pilih === s.benar ? 'text-ok' : 'text-[var(--red)]')}>
                     {pilih === s.benar ? 'Tepat.' : `Kurang tepat. Jawaban: ${String.fromCharCode(65 + s.benar)}.`}
                   </p>
                   <p className="m-0 mt-1">
