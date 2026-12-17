@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react'
 import { TeksRujukan } from '@/components/belajar/Pustaka'
 import { TeksIstilah } from '@/components/Istilah'
 import { perilakuGulir } from '@/lib/utils'
@@ -19,6 +20,8 @@ import { hplDariHpht, teksTanggal } from '../../lib/kehamilan'
 import { hitungTriase, type HasilTriase } from '../../lib/triase'
 import KalkulatorHPL from './KalkulatorHPL'
 import { AcuanAuskultasi, AcuanEKG, AcuanGejala, AcuanRiwayat, AcuanVital } from './Acuan'
+
+const kapital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 type Identitas = { usia: string; uk: string; hpht: string; gpa: string; keluhan: string; obat: string; catatan: string }
 
@@ -72,7 +75,7 @@ function Daftar({ items, dipilih, toggle }: { items: Temuan[]; dipilih: Set<stri
             <TeksIstilah>{t.label}</TeksIstilah>
             {t.detail && <small><TeksIstilah>{t.detail}</TeksIstilah></small>}
           </span>
-          <span className={`pill ${t.tingkat}`}>{t.hanyaBilaGejala ? 'bila keluhan' : t.merahBilaGejala ? 'kuning/merah' : t.tingkat}</span>
+          <span className={`pill ${t.tingkat}`}>{t.hanyaBilaGejala ? 'Bila keluhan' : t.merahBilaGejala ? 'Kuning/merah' : kapital(t.tingkat)}</span>
         </label>
       ))}
     </div>
@@ -288,7 +291,7 @@ export default function PanduanKlinis() {
                 <ul>
                   {hasil.alasan.map((a) => (
                     <li key={a.kategori + a.teks}>
-                      <span className={`pill ${a.tingkat}`}>{a.tingkat}</span> {a.teks}
+                      <span className={`pill ${a.tingkat}`}>{kapital(a.tingkat)}</span> {a.teks}
                     </li>
                   ))}
                 </ul>
@@ -341,7 +344,14 @@ export default function PanduanKlinis() {
                   )
                 }}
               >
-                {tersalin ? 'Tersalin ✓' : 'Salin teks rujukan'}
+                {tersalin ? (
+                  <>
+                    <Check size={16} strokeWidth={1.5} aria-hidden="true" className="-mt-0.5 mr-1.5 inline-block align-middle" />
+                    Tersalin
+                  </>
+                ) : (
+                  'Salin teks rujukan'
+                )}
               </button>
               <button type="button" className="ghost" onClick={reset}>Mulai pasien baru</button>
             </div>

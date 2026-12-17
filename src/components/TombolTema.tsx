@@ -18,7 +18,17 @@ export default function TombolTema() {
   const [tema, setTema] = useState<Tema>(() => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'))
 
   useEffect(() => {
-    document.documentElement.dataset.theme = tema
+    const html = document.documentElement
+    if (html.dataset.theme === tema) return
+    // Matikan transisi sesaat agar semua warna berganti serentak, bukan memudar satu per satu.
+    html.classList.add('tanpa-transisi')
+    html.dataset.theme = tema
+    void html.offsetWidth
+    const f = requestAnimationFrame(() => html.classList.remove('tanpa-transisi'))
+    return () => {
+      cancelAnimationFrame(f)
+      html.classList.remove('tanpa-transisi')
+    }
   }, [tema])
 
   // Ikuti perubahan tema sistem selama pengguna belum memilih sendiri.

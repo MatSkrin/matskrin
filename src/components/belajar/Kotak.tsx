@@ -17,7 +17,7 @@ export function Ringkasan({ children }: { children: ReactNode }) {
 export function PoinKlinis({ judul, children }: { judul: string; children: ReactNode }) {
   return (
     <aside className="kunci my-5 rounded-r-card border-l-4 border-poin bg-poin-bg px-5 py-3" aria-label={judul.replace(/\*/g, '')}>
-      <p className="m-0 mt-1 flex items-center gap-2 font-bold text-poin">
+      <p className="m-0 mt-1 flex items-center gap-2 font-semibold text-poin">
         <Lightbulb className="size-4 shrink-0" aria-hidden /> <span><TeksJudul>{judul}</TeksJudul></span>
       </p>
       <div className="[&_ul]:mb-1 [&_ul]:pl-5">{children}</div>

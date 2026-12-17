@@ -21,7 +21,7 @@ export function AccordionTrigger({ className, children, ...props }: ComponentPro
         {...props}
       >
         {children}
-        <ChevronDown className="size-4 shrink-0 text-muted transition-transform duration-200 group-data-[state=open]:rotate-180" />
+        <ChevronDown className="size-4 shrink-0 text-muted transition-transform duration-200 ease-[var(--ease-out)] group-data-[state=open]:rotate-180" />
       </A.Trigger>
     </A.Header>
   )
@@ -29,7 +29,7 @@ export function AccordionTrigger({ className, children, ...props }: ComponentPro
 
 export function AccordionContent({ className, children, ...props }: ComponentProps<typeof A.Content>) {
   return (
-    <A.Content className="overflow-hidden" {...props}>
+    <A.Content className="akordeon-isi overflow-hidden" {...props}>
       <div className={cn('px-3 pb-3 sm:px-4 sm:pb-4', className)}>{children}</div>
     </A.Content>
   )

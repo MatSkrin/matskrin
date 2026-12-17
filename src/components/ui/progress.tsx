@@ -12,7 +12,7 @@ export function Progress({ value, className, label }: { value: number; className
       aria-valuenow={Math.round(v)}
       className={cn('h-2 w-full overflow-hidden rounded-full bg-line', className)}
     >
-      <div className="h-full rounded-full bg-ok transition-[width] duration-500" style={{ width: `${v}%` }} />
+      <div className="h-full rounded-full bg-ok transition-[width] duration-500 ease-[var(--ease-out)]" style={{ width: `${v}%` }} />
     </div>
   )
 }

@@ -69,7 +69,7 @@ function DaftarKartu({
               <span className="flex items-start gap-2">
                 <span
                   className={cn(
-                    'mt-px inline-flex h-[1.15rem] min-w-8 shrink-0 items-center justify-center rounded text-[0.68rem] font-bold',
+                    'mt-px inline-flex h-[1.15rem] min-w-8 shrink-0 items-center justify-center rounded text-[0.68rem] font-semibold',
                     done ? 'bg-ok text-white' : 'bg-line/70 text-muted',
                   )}
                   aria-label={done ? 'Selesai' : undefined}

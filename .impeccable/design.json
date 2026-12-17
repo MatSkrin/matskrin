@@ -88,14 +88,14 @@
     ],
     "motion": [
       {
-        "name": "hover-quick",
-        "value": "0.15s ease",
-        "purpose": "Garis dan angkat kartu saat disorot."
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Masuk, hover, umpan balik tekan."
       },
       {
-        "name": "data-change",
-        "value": "0.3s",
-        "purpose": "Perubahan lebar batang dan ukuran ilustrasi."
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.77, 0, 0.175, 1)",
+        "purpose": "Akordeon dan perpindahan di tempat."
       }
     ],
     "breakpoints": [
@@ -193,6 +193,11 @@
         "name": "The Flat Card Rule",
         "body": "Kartu tidak pernah diberi bayangan. Interaksi ditunjukkan dengan garis berubah biru dan naik 2px saat disorot.",
         "section": "elevation"
+      },
+      {
+        "name": "The 600 Ceiling Rule",
+        "body": "Bobot huruf paling tebal 600. Hierarki dibangun dari ukuran dan warna, bukan bobot 700–800.",
+        "section": "typography"
       }
     ],
     "dos": [
@@ -208,7 +213,7 @@
       "**Don't** menambah aksen kedua atau gradasi dekoratif.",
       "**Don't** memakai merah, kuning, atau hijau triase di luar penanda bahaya, dan jangan memakai merah logo (#ff4949) di antarmuka.",
       "**Don't** memberi bayangan pada kartu.",
-      "**Don't** menulis label dengan huruf kapital semua.",
+      "**Don't** menulis label dengan huruf kapital semua atau memakai bobot di atas 600.",
       "**Don't** menggambar ulang, memotong, atau mewarnai ulang logo COHARD-PH."
     ]
   }

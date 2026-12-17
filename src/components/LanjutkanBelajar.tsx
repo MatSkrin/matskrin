@@ -27,7 +27,7 @@ export default function LanjutkanBelajar({ className }: { className?: string }) 
       )}
     >
       <span className="min-w-0 flex-1">
-        <span className="block text-xs font-bold text-poin">Lanjutkan belajar</span>
+        <span className="block text-xs font-semibold text-poin">Lanjutkan belajar</span>
         <span className="block truncate font-semibold">
           Bab {bab.nomor} · {kartu.nomor ? `${kartu.nomor} ` : ''}
           {kartu.teks}

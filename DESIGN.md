@@ -34,13 +34,13 @@ typography:
   display:
     fontFamily: "Geist Variable, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "clamp(2.4rem, 6vw, 3.4rem)"
-    fontWeight: 700
+    fontWeight: 600
     lineHeight: 1.25
     letterSpacing: "-0.01em"
   headline:
     fontFamily: "Geist Variable, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "clamp(1.7rem, 4vw, 2.4rem)"
-    fontWeight: 700
+    fontWeight: 600
     lineHeight: 1.25
     letterSpacing: "-0.01em"
   title:
@@ -66,7 +66,7 @@ typography:
   result-number:
     fontFamily: "Geist Variable, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "2.4rem"
-    fontWeight: 800
+    fontWeight: 600
     lineHeight: 1.1
     fontFeature: "tnum"
   mono:
@@ -186,15 +186,17 @@ Palet netral sejuk dengan satu aksen biru dari logo COHARD-PH dan tiga warna bah
 **Font:** Geist Variable (sans) untuk semua teks, Geist Mono Variable untuk kode; keduanya di-host sendiri lewat `@fontsource-variable`. Karakternya netral dan teknis, cocok untuk istilah medis dan angka.
 
 ### Hierarchy
-- **Display** (700, clamp 2.4–3.4rem, line-height 1.25, tracking −0.01em): judul beranda saja.
-- **Headline** (700, clamp 1.7–2.4rem): judul halaman dan bab (h1).
+- **Display** (600, clamp 2.4–3.4rem, line-height 1.25, tracking −0.01em): judul beranda saja.
+- **Headline** (600, clamp 1.7–2.4rem): judul halaman dan bab (h1).
 - **Title** (600, 1.25rem): judul kartu; judul bab di daftar 1.1rem.
 - **Body** (400, 1rem, line-height 1.6, lebar baca maks 760px): isi modul.
 - **Small** (0.85–0.95rem): ringkasan, tabel, keterangan gambar, pustaka.
 - **Label** (600, 0.75–0.8rem): nomor bab, nomor bagian, label hasil. Sentence case, tidak huruf kapital semua.
-- **Result Number** (800, 2.4rem, angka tabular, warna biru): skor CARPREG II dan angka hasil.
+- **Result Number** (600, 2.4rem, angka tabular, warna biru): skor CARPREG II dan angka hasil.
 
 **The Sentence Case Rule.** Judul dan label memakai sentence case. Huruf kapital semua hanya untuk singkatan.
+
+**The 600 Ceiling Rule.** Bobot huruf paling tebal 600. Hierarki dibangun dari ukuran dan warna, bukan bobot 700–800.
 
 ## Layout
 
@@ -234,7 +236,7 @@ Permukaan putih, garis 1px, sudut 12px, padding 24px. Hover (hanya perangkat den
 Topbar putih menempel, tinggi 60px (52px ponsel), logo 28px (hati merah logo, tangkai ♀ biru) + "**Mat**Skrin". Menu aktif: teks biru di latar biru muda. Di ≤640px menu pindah ke bilah tab bawah.
 
 ### Chips
-Tag kelas mWHO berbentuk pil 0.78rem: I–II hijau, II–III kuning peringatan, III–IV merah (IV tebal 800).
+Tag kelas mWHO berbentuk pil 0.78rem: I–II hijau, II–III kuning peringatan, III–IV merah (IV 600). Penanda triase di checklist berupa titik warna 8px di depan label (`.pill`), bukan pil berlatar.
 
 ### Poin Klinis (signature)
 Blockquote berlatar hijau pucat, garis kiri 4px hijau, sudut kanan 12px, judul tebal hijau. Penanda isi yang tetap tampil di mode Praktis Klinis.
@@ -263,5 +265,5 @@ Pil 48px, permukaan + garis, di kanan bawah di atas bilah tab. Versi Daftar Isi 
 - **Don't** menambah aksen kedua atau gradasi dekoratif.
 - **Don't** memakai merah, kuning, atau hijau triase di luar penanda bahaya, dan jangan memakai merah logo (#ff4949) di antarmuka.
 - **Don't** memberi bayangan pada kartu.
-- **Don't** menulis label dengan huruf kapital semua.
+- **Don't** menulis label dengan huruf kapital semua atau memakai bobot di atas 600.
 - **Don't** menggambar ulang, memotong, atau mewarnai ulang logo COHARD-PH.
