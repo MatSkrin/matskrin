@@ -474,7 +474,9 @@ abbr[title] { text-decoration: underline dotted; text-underline-offset: 3px; cur
 .tentang-sasaran h3 { margin: 0 0 2px; font-size: 1.05rem; }
 .tentang-sasaran p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 
-.tentang-penyusun { max-width: 66ch; }
+.tentang-penyusun { display: flex; gap: 24px; align-items: flex-start; max-width: 760px; }
+.tentang-penyusun > div { max-width: 66ch; }
+.tentang-logo { flex: none; width: 92px; height: auto; padding: 10px; box-sizing: content-box; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
 .tentang-penyusun p { margin: 0 0 12px; }
 .tentang-lapor { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; font-weight: 600; color: var(--accent); text-decoration: none; }
 .tentang-lapor svg { width: 18px; height: 18px; }
@@ -511,6 +513,8 @@ abbr[title] { text-decoration: underline dotted; text-underline-offset: 3px; cur
 .pustaka-bab a { font-size: 0.72rem; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); text-decoration: none; white-space: nowrap; }
 @media (max-width: 760px) {
   .tentang-blok { margin-top: 48px; }
+  .tentang-penyusun { flex-direction: column; gap: 16px; }
+  .tentang-logo { width: 72px; }
   .tentang-fakta { gap: 4px 16px; }
   .tentang-fakta li + li { padding-left: 0; border-left: 0; }
   .tentang-alur { grid-template-columns: 1fr; }
