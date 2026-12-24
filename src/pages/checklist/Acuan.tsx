@@ -108,7 +108,6 @@ export function AcuanAuskultasi() {
       </Acuan>
       <h3>Acuan bunyi dan bising</h3>
       <Acuan judul="Kenali bunyi tambahan dan bentuk bising">
-        <p>Pilih jenis bunyi untuk melihat letaknya dalam satu siklus jantung.</p>
         <BentukBising />
       </Acuan>
       <Acuan judul="Bunyi jantung: normal vs curigai">
@@ -157,7 +156,7 @@ export function AcuanEKG() {
         <p><strong>Kesalahan yang menyesatkan:</strong> V1–V2 terlalu tinggi menghasilkan pola mirip RBBB inkomplet/ASD; kabel lengan tertukar membuat P dan QRS negatif di I sehingga tampak seperti RAD.</p>
       </Acuan>
       <AcuanLangsung judul="Membaca EKG dalam 7 langkah">
-        <p>Ikuti urutan yang sama setiap kali membaca. Ketuk langkah untuk melihat bagian EKG yang dinilai.</p>
+        <p>Ikuti urutan yang sama setiap kali membaca.</p>
         <EkgTujuhLangkah />
       </AcuanLangsung>
       <Acuan judul="Varian normal EKG kehamilan">

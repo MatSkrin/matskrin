@@ -96,11 +96,7 @@ export function DadaInteraktif({ mode }: { mode: 'auskultasi' | 'ekg' }) {
           )}
         </div>
       </div>
-      <figcaption>
-        {mode === 'ekg'
-          ? 'Ketuk elektroda untuk melihat letaknya. Gambar skematis; kanan ibu di sisi kiri gambar.'
-          : 'Ketuk titik untuk melihat apa yang dicari. Gambar skematis; kanan ibu di sisi kiri gambar.'}
-      </figcaption>
+      <figcaption>Gambar skematis.</figcaption>
     </figure>
   )
 }

@@ -114,7 +114,7 @@ function KalkulatorSkor({ skor }: { skor: SkorRisiko }) {
       <div className="calc-form">
         <p className="muted">{skor.deskripsi}</p>
         <fieldset>
-          <legend>Centang prediktor yang ada</legend>
+          <legend>Prediktor</legend>
           {skor.kriteria.map((k) => (
             <label key={k.id} className="check">
               <input type="checkbox" checked={dipilih.has(k.id)} onChange={() => toggle(k.id)} />
@@ -161,8 +161,8 @@ function KalkulatorMWHO() {
       />
       <div className="calc-form">
         <p className="muted">
-          Centang semua kondisi yang dimiliki pasien. Kelas mWHO 2.0 ditentukan oleh kondisi dengan kelas tertinggi,
-          lalu disesuaikan per pasien dengan prediktor CARPREG II.
+          Kelas mWHO 2.0 ditentukan oleh kondisi dengan kelas tertinggi, lalu disesuaikan per pasien dengan prediktor
+          CARPREG II.
         </p>
         {KELOMPOK_MWHO.map((g) => (
           <fieldset key={g.kelompok}>

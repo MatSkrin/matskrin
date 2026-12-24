@@ -165,8 +165,7 @@ function DaftarPustaka() {
     >
       <h2 id="judul-pustaka">Daftar pustaka</h2>
       <p className="tentang-sub">
-        {PUSTAKA.length} rujukan dari {DAFTAR_BAB.length} bab. Nomor di dalam
-        tiap bab sama dengan nomor sitasi di teks modul.
+        {PUSTAKA.length} rujukan dari {DAFTAR_BAB.length} bab.
       </p>
       <label className="cari-pustaka">
         <Search aria-hidden />
@@ -259,9 +258,6 @@ export default function Tentang() {
 
       <section className="tentang-blok" aria-labelledby="judul-alur">
         <h2 id="judul-alur">Kenali, tangani, rujuk</h2>
-        <p className="tentang-sub">
-          Setiap langkah punya alatnya sendiri di MatSkrin.
-        </p>
         <ol className="tentang-alur">
           {ALUR.map((l, i) => (
             <li key={l.judul}>
