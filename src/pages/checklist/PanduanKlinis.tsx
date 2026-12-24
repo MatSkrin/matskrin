@@ -65,20 +65,34 @@ const INFO_TRIASE = {
   },
 } as const
 
-function Daftar({ items, dipilih, toggle }: { items: Temuan[]; dipilih: Set<string>; toggle: (id: string) => void }) {
+/** Tingkat yang sama untuk semua butir, atau undefined bila daftar bercampur atau bersyarat. */
+const tingkatSeragam = (items: Temuan[]) =>
+  items.every((t) => t.tingkat === items[0].tingkat && !t.hanyaBilaGejala && !t.merahBilaGejala) ? items[0].tingkat : undefined
+
+/** Daftar temuan. Bila semua butir setingkat, penandanya cukup sekali di samping judul. */
+function Daftar({ judul, items, dipilih, toggle }: { judul: string; items: Temuan[]; dipilih: Set<string>; toggle: (id: string) => void }) {
+  const seragam = tingkatSeragam(items)
   return (
-    <div className="ceklis">
-      {items.map((t) => (
-        <label key={t.id} className={`check ${dipilih.has(t.id) ? 'on' : ''}`}>
-          <input type="checkbox" checked={dipilih.has(t.id)} onChange={() => toggle(t.id)} />
-          <span>
-            <TeksIstilah>{t.label}</TeksIstilah>
-            {t.detail && <small><TeksIstilah>{t.detail}</TeksIstilah></small>}
-          </span>
-          <span className={`pill ${t.tingkat}`}>{t.hanyaBilaGejala ? 'Bila keluhan' : t.merahBilaGejala ? 'Kuning/merah' : kapital(t.tingkat)}</span>
-        </label>
-      ))}
-    </div>
+    <>
+      <div className="ceklis-kepala">
+        <h3>{judul}</h3>
+        {seragam && <span className={`pill ${seragam}`}>Semua {seragam}</span>}
+      </div>
+      <div className="ceklis">
+        {items.map((t) => (
+          <label key={t.id} className={`check ${dipilih.has(t.id) ? 'on' : ''}`}>
+            <input type="checkbox" checked={dipilih.has(t.id)} onChange={() => toggle(t.id)} />
+            <span>
+              <TeksIstilah>{t.label}</TeksIstilah>
+              {t.detail && <small><TeksIstilah>{t.detail}</TeksIstilah></small>}
+            </span>
+            {!seragam && (
+              <span className={`pill ${t.tingkat}`}>{t.hanyaBilaGejala ? 'Bila keluhan' : t.merahBilaGejala ? 'Kuning/merah' : kapital(t.tingkat)}</span>
+            )}
+          </label>
+        ))}
+      </div>
+    </>
   )
 }
 
@@ -187,11 +201,14 @@ export default function PanduanKlinis() {
     <>
       <h1>Checklist Pemeriksaan</h1>
 
-      <div className={`triase-bar ${hasil.triase}`} aria-live="polite">
-        <strong>{info.judul}</strong>
-        <span>{hasil.alasan.length ? `${hasil.alasan.length} temuan` : 'Belum ada temuan'}</span>
-        <button type="button" className="link" onClick={() => setLangkah(5)}>Lihat hasil →</button>
-      </div>
+      {/* Di langkah hasil, kotak triase sudah menampilkan isi yang sama. */}
+      {langkah < 5 && (
+        <div className={`triase-bar ${hasil.triase}`} aria-live="polite">
+          <strong>{info.judul}</strong>
+          <span>{hasil.alasan.length ? `${hasil.alasan.length} temuan` : 'Belum ada temuan'}</span>
+          <button type="button" className="link" onClick={() => setLangkah(5)}>Lihat hasil →</button>
+        </div>
+      )}
 
       <nav className="stepper" aria-label="Langkah pemeriksaan" ref={stepperRef}>
         {LANGKAH.map((l, i) => (
@@ -205,25 +222,22 @@ export default function PanduanKlinis() {
       <section className="step-body">
         {langkah === 0 && (
           <>
-            <h2>1. Riwayat dan faktor risiko</h2>
+            <h2>Riwayat dan faktor risiko</h2>
             <AcuanRiwayat />
-            <h3>Riwayat penyakit jantung</h3>
-            <Daftar items={RIWAYAT} dipilih={dipilih} toggle={toggle} />
-            <h3>Faktor risiko</h3>
-            <Daftar items={FAKTOR_RISIKO} dipilih={dipilih} toggle={toggle} />
+            <Daftar judul="Riwayat penyakit jantung" items={RIWAYAT} dipilih={dipilih} toggle={toggle} />
+            <Daftar judul="Faktor risiko" items={FAKTOR_RISIKO} dipilih={dipilih} toggle={toggle} />
           </>
         )}
         {langkah === 1 && (
           <>
-            <h2>2. Gejala</h2>
+            <h2>Gejala</h2>
             <AcuanGejala />
-            <h3>Tanda waspada</h3>
-            <Daftar items={GEJALA} dipilih={dipilih} toggle={toggle} />
+            <Daftar judul="Tanda waspada" items={GEJALA} dipilih={dipilih} toggle={toggle} />
           </>
         )}
         {langkah === 2 && (
           <>
-            <h2>3. Tanda vital (istirahat)</h2>
+            <h2>Tanda vital (istirahat)</h2>
             <AcuanVital />
             <div className="vital-grid">
               {(
@@ -253,15 +267,14 @@ export default function PanduanKlinis() {
                 )
               })}
             </div>
-            <Daftar items={VITAL_TAMBAHAN} dipilih={dipilih} toggle={toggle} />
+            <Daftar judul="Temuan tambahan" items={VITAL_TAMBAHAN} dipilih={dipilih} toggle={toggle} />
           </>
         )}
         {langkah === 3 && (
           <>
-            <h2>4. Auskultasi dan pemeriksaan fisik</h2>
+            <h2>Auskultasi dan pemeriksaan fisik</h2>
             <AcuanAuskultasi />
-            <h3>Temuan abnormal</h3>
-            <Daftar items={FISIK} dipilih={dipilih} toggle={toggle} />
+            <Daftar judul="Temuan abnormal" items={FISIK} dipilih={dipilih} toggle={toggle} />
             <label className="field">
               <span>Catatan auskultasi (opsional)</span>
               <textarea
@@ -275,15 +288,14 @@ export default function PanduanKlinis() {
         )}
         {langkah === 4 && (
           <>
-            <h2>5. EKG 12-sadapan</h2>
+            <h2>EKG 12-sadapan</h2>
             <AcuanEKG />
-            <h3>Temuan yang bukan varian normal</h3>
-            <Daftar items={EKG} dipilih={dipilih} toggle={toggle} />
+            <Daftar judul="Temuan yang bukan varian normal" items={EKG} dipilih={dipilih} toggle={toggle} />
           </>
         )}
         {langkah === 5 && (
           <>
-            <h2>6. Hasil triase</h2>
+            <h2>Hasil triase</h2>
             <div className={`hasil ${hasil.triase}`}>
               <p className="hasil-judul">{info.judul}</p>
               <p>{info.aksi}</p>
@@ -361,7 +373,7 @@ export default function PanduanKlinis() {
       </section>
 
       <div className="step-nav">
-        <button type="button" className="ghost" disabled={langkah === 0} onClick={() => setLangkah((l) => l - 1)}>← Sebelumnya</button>
+        {langkah > 0 && <button type="button" className="ghost" onClick={() => setLangkah((l) => l - 1)}>← Sebelumnya</button>}
         {langkah < 5 && <button type="button" className="primary" onClick={() => setLangkah((l) => l + 1)}>Berikutnya →</button>}
       </div>
 

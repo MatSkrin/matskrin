@@ -27,7 +27,7 @@ export function LessonCard({
       id={id}
       data-kartu={judul.replace(/\*/g, '')}
       className={cn(
-        'my-6 scroll-mt-20 rounded-card border bg-surface p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-colors sm:p-7',
+        'my-6 scroll-mt-20 rounded-card border bg-surface p-4 transition-colors sm:p-7',
         selesai ? 'border-poin/50' : 'border-line',
         latihan && 'sembunyi-ringkas',
       )}
@@ -47,8 +47,8 @@ export function LessonCard({
       </header>
       <div className="kartu-isi mt-3">{children}</div>
       {!ringkas && (
-        <footer className="mt-5 flex justify-end border-t border-line pt-4">
-          <Button variant={selesai ? 'success' : 'outline'} size="sm" aria-pressed={selesai} onClick={() => tandai(id, !selesai)}>
+        <footer className="mt-3 flex justify-end">
+          <Button variant={selesai ? 'success' : 'ghost'} size="sm" aria-pressed={selesai} onClick={() => tandai(id, !selesai)}>
             <Check /> {selesai ? 'Selesai dipelajari' : 'Tandai selesai'}
           </Button>
         </footer>

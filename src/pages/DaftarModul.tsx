@@ -58,9 +58,7 @@ export default function DaftarModul() {
   return (
     <div className="daftar-modul">
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-        <div>
-          <h1 className="mb-1">Modul</h1>
-        </div>
+        <h1>Modul</h1>
         <label className="relative w-full sm:w-72">
           <span className="sr-only">Cari bab atau subbab</span>
           <Search
@@ -131,16 +129,13 @@ export default function DaftarModul() {
                           {b.ringkasan}
                         </span>
                       )}
-                      <span className="mt-auto flex items-center gap-2 pt-2">
+                      {b.jumlahSelesai > 0 && !tuntas && (
                         <Progress
                           value={persen}
                           label={`Progres Bab ${b.nomor}`}
-                          className="h-1.5"
+                          className="mt-2 h-1.5"
                         />
-                        <span className="text-xs whitespace-nowrap text-muted tabular-nums">
-                          {b.jumlahSelesai}/{b.kartu.length}
-                        </span>
-                      </span>
+                      )}
                     </Link>
                     <button
                       type="button"
@@ -150,7 +145,9 @@ export default function DaftarModul() {
                     >
                       {q
                         ? `${b.cocok.length} subbab cocok`
-                        : `${b.kartu.length} subbab`}
+                        : b.jumlahSelesai > 0 && !tuntas
+                          ? `${b.jumlahSelesai} dari ${b.kartu.length} subbab selesai`
+                          : `${b.kartu.length} subbab`}
                       <ChevronDown
                         className={cn(
                           "size-4 transition-transform duration-200 ease-[var(--ease-out)]",

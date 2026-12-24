@@ -232,11 +232,13 @@ Tegas tapi tidak berteriak. Tinggi 40px (36px di ≥640px), sudut 8px, 600, ikon
 ### Cards
 Permukaan putih, garis 1px, sudut 12px, padding 24px. Hover (hanya perangkat dengan hover): garis biru, naik 2px, transisi 0.15s.
 
+Satu kartu untuk satu pokok. Pilihan sejajar (menu beranda, acuan checklist yang berurutan) digabung dalam satu permukaan dengan garis pemisah, bukan ditumpuk sebagai kartu terpisah.
+
 ### Navigation
 Topbar putih menempel, tinggi 60px (52px ponsel), logo 28px (hati merah logo, tangkai ♀ biru) + "**Mat**Skrin". Menu aktif: teks biru di latar biru muda. Di ≤640px menu pindah ke bilah tab bawah.
 
 ### Chips
-Tag kelas mWHO berbentuk pil 0.78rem: I–II hijau, II–III kuning peringatan, III–IV merah (IV 600). Penanda triase di checklist berupa titik warna 8px di depan label (`.pill`), bukan pil berlatar.
+Tag kelas mWHO berbentuk pil 0.78rem: I–II hijau, II–III kuning peringatan, III–IV merah (IV 600). Penanda triase di checklist berupa titik warna 8px di depan label (`.pill`), bukan pil berlatar. Bila semua temuan dalam satu daftar setingkat, penanda ditulis sekali di samping judul ("Semua kuning").
 
 ### Poin Klinis (signature)
 Blockquote berlatar hijau pucat, garis kiri 4px hijau, sudut kanan 12px, judul tebal hijau. Penanda isi yang tetap tampil di mode Praktis Klinis.
@@ -262,6 +264,8 @@ Pil 48px, permukaan + garis, di kanan bawah di atas bilah tab. Versi Daftar Isi 
 - **Do** memakai merah triase (`var(--red)`) untuk keadaan berbahaya atau salah, bukan aksen biru.
 
 ### Don't:
+- **Don't** menampilkan keadaan kosong sebagai data. Bilah progres baru muncul setelah ada subbab yang selesai.
+- **Don't** menampilkan informasi yang sama dua kali dalam satu layar.
 - **Don't** menambah aksen kedua atau gradasi dekoratif.
 - **Don't** memakai merah, kuning, atau hijau triase di luar penanda bahaya, dan jangan memakai merah logo (#ff4949) di antarmuka.
 - **Don't** memberi bayangan pada kartu.

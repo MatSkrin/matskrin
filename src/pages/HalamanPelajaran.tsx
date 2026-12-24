@@ -8,7 +8,6 @@ import * as B from '@/components/belajar'
 import { bagianDari } from '@/data/bagian'
 import { Pelajaran as KonteksPelajaran } from '@/components/belajar/konteks'
 import { TeksRujukan } from '@/components/belajar/Pustaka'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 import type { Pelajaran } from '@/content/pelajaran'
@@ -179,12 +178,9 @@ export default function HalamanPelajaran({
           <Link to="/modul" className="back">
             ← Daftar modul
           </Link>
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <p className="eyebrow">
-              {bagianDari(meta.nomor) && <>Bagian {bagianDari(meta.nomor)!.nomor} · {bagianDari(meta.nomor)!.judul} · </>}Bab {meta.nomor}
-            </p>
-            <Badge variant="ok">Pelajaran interaktif</Badge>
-          </div>
+          <p className="eyebrow">
+            {bagianDari(meta.nomor) && <>Bagian {bagianDari(meta.nomor)!.nomor} · {bagianDari(meta.nomor)!.judul} · </>}Bab {meta.nomor}
+          </p>
           <h1>{meta.judul}</h1>
           {meta.ringkasan && <p className="m-0 text-[1.02rem] text-muted">{meta.ringkasan}</p>}
 
@@ -199,17 +195,17 @@ export default function HalamanPelajaran({
                   <Stethoscope /> Praktis Klinis
                 </Button>
               </div>
-              <div className="flex min-w-36 flex-1 items-center gap-2">
-                <Progress value={persen} label={`Progres Bab ${meta.nomor}`} />
-                <span className="text-xs whitespace-nowrap text-muted tabular-nums">
-                  {selesai}/{total}
-                </span>
-                {selesai > 0 && (
+              {selesai > 0 && (
+                <div className="flex min-w-24 flex-1 items-center gap-2">
+                  <Progress value={persen} label={`Progres Bab ${meta.nomor}`} />
+                  <span className="text-xs whitespace-nowrap text-muted tabular-nums">
+                    {selesai}/{total}
+                  </span>
                   <Button size="icon" variant="ghost" className="size-8" aria-label="Atur ulang progres bab ini" title="Atur ulang progres" onClick={prog.reset}>
                     <RotateCcw />
                   </Button>
-                )}
-              </div>
+                </div>
+              )}
             </div>
           </div>
 

@@ -35,8 +35,8 @@ function DaftarSingkatan({ teks }: { teks: string[] }) {
   const daftar = singkatanDalam(teks)
   if (!daftar.length) return null
   return (
-    <section className="daftar-singkatan" aria-label="Daftar singkatan">
-      <h2>Singkatan</h2>
+    <details className="acuan daftar-singkatan">
+      <summary>Daftar singkatan</summary>
       <dl>
         {daftar.map((k) => (
           <div key={k}>
@@ -45,7 +45,7 @@ function DaftarSingkatan({ teks }: { teks: string[] }) {
           </div>
         ))}
       </dl>
-    </section>
+    </details>
   )
 }
 
@@ -213,10 +213,13 @@ function KalkulatorMWHO() {
         ) : (
           <p className="muted">Belum ada kondisi yang dipilih.</p>
         )}
-        <p className="source">{DEFINISI_KEJADIAN}</p>
-        <p className="source">{SUMBER_MWHO}</p>
-        <p className="source">{SUMBER_KEJADIAN.vanHagen}</p>
-        <p className="source">{SUMBER_KEJADIAN.silversides}</p>
+        <details className="result-sumber">
+          <summary>Definisi kejadian dan sumber</summary>
+          <p className="source">{DEFINISI_KEJADIAN}</p>
+          <p className="source">{SUMBER_MWHO}</p>
+          <p className="source">{SUMBER_KEJADIAN.vanHagen}</p>
+          <p className="source">{SUMBER_KEJADIAN.silversides}</p>
+        </details>
       </aside>
     </div>
   )
