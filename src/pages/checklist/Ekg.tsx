@@ -1,3 +1,4 @@
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { TeksIstilah } from '@/components/Istilah'
 
@@ -87,8 +88,8 @@ function Aksis() {
     <div className="aksis-baris">
       <span>QRS di {label}</span>
       <div className="chip-grup" role="group" aria-label={`QRS di ${label}`}>
-        <button type="button" aria-pressed={v} onClick={() => set(true)}>positif ↑</button>
-        <button type="button" aria-pressed={!v} onClick={() => set(false)}>negatif ↓</button>
+        <button type="button" aria-pressed={v} onClick={() => set(true)}>positif <ArrowUp className="ikon-teks" aria-hidden /></button>
+        <button type="button" aria-pressed={!v} onClick={() => set(false)}>negatif <ArrowDown className="ikon-teks" aria-hidden /></button>
       </div>
     </div>
   )
@@ -249,8 +250,8 @@ export function EkgTujuhLangkah() {
       </div>
       {l.alat}
       <div className="interaktif-nav">
-        <button type="button" className="ghost" disabled={i === 0} onClick={() => setI(i - 1)}>← Sebelumnya</button>
-        <button type="button" className="ghost" disabled={i === LANGKAH.length - 1} onClick={() => setI(i + 1)}>Berikutnya →</button>
+        <button type="button" className="ghost" disabled={i === 0} onClick={() => setI(i - 1)}><ArrowLeft className="ikon-teks" aria-hidden /> Sebelumnya</button>
+        <button type="button" className="ghost" disabled={i === LANGKAH.length - 1} onClick={() => setI(i + 1)}>Berikutnya <ArrowRight className="ikon-teks" aria-hidden /></button>
       </div>
     </div>
   )

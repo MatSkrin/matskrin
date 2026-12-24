@@ -53,7 +53,7 @@ export default function KalkulatorHPL({ hpht, onHpht }: { hpht: string; onHpht: 
         </label>
       )}
 
-      {hpht && uk ? (
+      {hpht && uk && (
         <dl className="kalk-hpl-hasil" aria-live="polite">
           <div>
             <dt>{mode === 'hpht' ? 'HPL' : 'HPHT'}</dt>
@@ -67,8 +67,6 @@ export default function KalkulatorHPL({ hpht, onHpht }: { hpht: string; onHpht: 
             </dd>
           </div>
         </dl>
-      ) : (
-        <p className="muted small">Isi tanggal untuk menghitung. Usia kehamilan di surat rujukan terisi otomatis.</p>
       )}
       {peringatan && <p className="kalk-hpl-awas small">{peringatan}</p>}
       <p className="muted small">

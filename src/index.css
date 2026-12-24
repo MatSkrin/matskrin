@@ -82,9 +82,7 @@ main { padding-bottom: 48px; min-height: 70vh; }
 .menu-beranda a { display: flex; align-items: center; gap: 16px; padding: 18px 20px; color: var(--ink); text-decoration: none; transition: background-color 150ms ease; }
 .menu-beranda a + a { border-top: 1px solid var(--line); }
 .menu-beranda a:focus-visible { outline-offset: -2px; }
-.menu-beranda a > div { flex: 1; min-width: 0; }
-.menu-beranda h2 { margin: 0 0 2px; font-size: 1.15rem; }
-.menu-beranda p { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+.menu-beranda h2 { flex: 1; min-width: 0; margin: 0; font-size: 1.15rem; }
 .menu-ikon { flex: none; width: 24px; height: 24px; color: var(--accent); }
 .menu-panah { flex: none; width: 20px; height: 20px; color: var(--muted); }
 @media (hover: hover) { .menu-beranda a:hover { background: var(--accent-soft); } }
@@ -93,6 +91,7 @@ main { padding-bottom: 48px; min-height: 70vh; }
 
 .bab { max-width: 760px; }
 .back { font-size: 0.9rem; text-decoration: none; display: inline-block; margin-top: 24px; }
+.ikon-teks { display: inline-block; width: 1.05em; height: 1.05em; vertical-align: -0.17em; }
 .back + .eyebrow { margin-top: 12px; }
 .prose { max-width: 760px; overflow-wrap: anywhere; }
 .prose table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; font-size: 0.95rem; }
@@ -371,9 +370,12 @@ input, textarea, select, button { -webkit-tap-highlight-color: transparent; }
 .prose figure.gambar img { display: block; width: 100%; height: auto; border-radius: 8px; background: #fff; }
 .prose figure.gambar > a { display: block; cursor: zoom-in; }
 .prose figure.gambar.sempit img { max-width: 440px; margin: 0 auto; }
-.prose figure.gambar .perbesar { display: none; }
+/* Layar sentuh tidak punya kursor zoom-in: ikon perbesar di bawah gambar, agar isi diagram tidak tertutup. */
 @media (max-width: 640px) {
-  .prose figure.gambar .perbesar { display: block; margin-top: 6px; }
+  .prose figure.gambar > a::after {
+    content: ''; display: block; width: 20px; height: 20px; margin: 8px 0 0 auto; background: var(--muted);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35M11 8v6M8 11h6'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
 }
 
 /* ---------- Aksesibilitas (WCAG 2.1 AA) ---------- */
@@ -434,8 +436,7 @@ abbr[title] { text-decoration: underline dotted; text-underline-offset: 3px; cur
 .tentang-fakta strong { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 .tentang-blok { margin-top: 64px; }
 .tentang-blok > h2 { margin: 0 0 0.3em; font-size: 1.5rem; }
-.tentang-sub { margin: 0 0 20px; color: var(--muted); max-width: 62ch; }
-.tentang-blok > h2 + :not(.tentang-sub) { margin-top: 16px; }
+.tentang-blok > h2 + * { margin-top: 16px; }
 
 /* Alur tiga langkah: satu garis bersambung, bukan tiga kartu terpisah. */
 .tentang-alur { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }

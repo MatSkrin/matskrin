@@ -27,7 +27,7 @@ export function TanggaMWHO({ data, sumber }: { data: BarisMWHO[]; sumber: string
   const b = data[i]
   return (
     <figure className="kunci my-6 rounded-card border border-line bg-bg p-3 sm:p-5">
-      <figcaption className="mb-3 text-sm font-semibold">Tangga risiko mWHO 2.0 · pilih kelas</figcaption>
+      <figcaption className="mb-3 text-sm font-semibold">Tangga risiko mWHO 2.0</figcaption>
       <div role="tablist" aria-label="Kelas mWHO 2.0" className="grid grid-cols-5 items-end gap-1 sm:gap-2">
         {data.map((d, k) => (
           <button
@@ -118,7 +118,7 @@ export function SkorCarpreg({ data, sumber }: { data: SkorRisiko[]; sumber: stri
   return (
     <figure className="kunci my-6 rounded-card border border-line bg-bg p-3 sm:p-5">
       <figcaption className="mb-3 text-sm font-semibold">
-        <label htmlFor={id}>Geser skor CARPREG II</label>
+        <label htmlFor={id}>Skor CARPREG II</label>
       </figcaption>
       <div className="flex items-center gap-4">
         <input

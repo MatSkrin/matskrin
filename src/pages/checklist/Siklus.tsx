@@ -1,3 +1,4 @@
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { useState } from 'react'
 import { TeksIstilah } from '@/components/Istilah'
 
@@ -106,8 +107,8 @@ export function UrutanAuskultasi() {
       <Diagram sorot={u.sorot} gambar={u.tampil?.map((t) => <g key={t}>{tambahan[t]}</g>)} />
       <p className="interaktif-teks" aria-live="polite"><b>Langkah {i + 1}.</b> <TeksIstilah>{u.teks}</TeksIstilah></p>
       <div className="interaktif-nav">
-        <button type="button" className="ghost" disabled={i === 0} onClick={() => setI(i - 1)}>← Sebelumnya</button>
-        <button type="button" className="ghost" disabled={i === URUTAN.length - 1} onClick={() => setI(i + 1)}>Berikutnya →</button>
+        <button type="button" className="ghost" disabled={i === 0} onClick={() => setI(i - 1)}><ArrowLeft className="ikon-teks" aria-hidden /> Sebelumnya</button>
+        <button type="button" className="ghost" disabled={i === URUTAN.length - 1} onClick={() => setI(i + 1)}>Berikutnya <ArrowRight className="ikon-teks" aria-hidden /></button>
       </div>
     </div>
   )

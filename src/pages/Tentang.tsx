@@ -164,10 +164,6 @@ function DaftarPustaka() {
       aria-labelledby="judul-pustaka"
     >
       <h2 id="judul-pustaka">Daftar pustaka</h2>
-      <p className="tentang-sub">
-        {PUSTAKA.length} rujukan dari {DAFTAR_BAB.length} bab. Nomor di dalam
-        tiap bab sama dengan nomor sitasi di teks modul.
-      </p>
       <label className="cari-pustaka">
         <Search aria-hidden />
         <input
@@ -184,11 +180,7 @@ function DaftarPustaka() {
           <p className="pustaka-jumlah" aria-live="polite">
             {hasil.length} dari {PUSTAKA.length} rujukan
           </p>
-          {hasil.length ? (
-            <DaftarRujukan daftar={hasil} />
-          ) : (
-            <p className="muted">Tidak ada rujukan yang cocok.</p>
-          )}
+          {hasil.length > 0 && <DaftarRujukan daftar={hasil} />}
         </>
       ) : (
         <div className="pustaka-grup-wadah">
@@ -259,9 +251,6 @@ export default function Tentang() {
 
       <section className="tentang-blok" aria-labelledby="judul-alur">
         <h2 id="judul-alur">Kenali, tangani, rujuk</h2>
-        <p className="tentang-sub">
-          Setiap langkah punya alatnya sendiri di MatSkrin.
-        </p>
         <ol className="tentang-alur">
           {ALUR.map((l, i) => (
             <li key={l.judul}>

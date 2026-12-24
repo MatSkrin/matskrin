@@ -1,4 +1,5 @@
 import { perilakuGulir } from '@/lib/utils'
+import { ArrowDown } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import {
   CARPREG2,
@@ -99,7 +100,7 @@ function RingkasHasil({ judul, isi }: { judul: string; isi: string }) {
     >
       <strong>{judul}</strong>
       <span>{isi}</span>
-      <span className="result-mini-cta">Detail ↓</span>
+      <span className="result-mini-cta">Detail <ArrowDown className="ikon-teks" aria-hidden /></span>
     </button>
   )
 }
@@ -114,7 +115,7 @@ function KalkulatorSkor({ skor }: { skor: SkorRisiko }) {
       <div className="calc-form">
         <p className="muted">{skor.deskripsi}</p>
         <fieldset>
-          <legend>Centang prediktor yang ada</legend>
+          <legend>Prediktor</legend>
           {skor.kriteria.map((k) => (
             <label key={k.id} className="check">
               <input type="checkbox" checked={dipilih.has(k.id)} onChange={() => toggle(k.id)} />
@@ -127,7 +128,7 @@ function KalkulatorSkor({ skor }: { skor: SkorRisiko }) {
           ))}
         </fieldset>
         <DaftarSingkatan teks={skor.kriteria.map((k) => `${k.label} ${k.keterangan ?? ''}`)} />
-        <button type="button" className="ghost" onClick={reset}>Atur ulang</button>
+        <button type="button" className="ghost" onClick={reset}>Kosongkan pilihan</button>
       </div>
       <aside className="result" id="hasil-risiko" aria-live="polite">
         <p className="result-label">Skor {skor.nama}</p>
@@ -155,14 +156,15 @@ function KalkulatorMWHO() {
   const hasil = useMemo(() => kelasMWHO(dipilih), [dipilih])
   return (
     <div className="calc">
+      {/* Selalu tampil agar daftar tidak bergeser saat kondisi pertama dicentang. */}
       <RingkasHasil
         judul={hasil ? `mWHO ${hasil.kelas}` : 'mWHO 2.0'}
-        isi={hasil ? `${hasil.kejadian.vanHagen} / ${hasil.kejadian.silversides}` : 'Belum ada kondisi dipilih'}
+        isi={hasil ? `${hasil.kejadian.vanHagen} / ${hasil.kejadian.silversides}` : ''}
       />
       <div className="calc-form">
         <p className="muted">
-          Centang semua kondisi yang dimiliki pasien. Kelas mWHO 2.0 ditentukan oleh kondisi dengan kelas tertinggi,
-          lalu disesuaikan per pasien dengan prediktor CARPREG II.
+          Kelas mWHO 2.0 ditentukan oleh kondisi dengan kelas tertinggi, lalu disesuaikan per pasien dengan prediktor
+          CARPREG II.
         </p>
         {KELOMPOK_MWHO.map((g) => (
           <fieldset key={g.kelompok}>
@@ -177,10 +179,10 @@ function KalkulatorMWHO() {
           </fieldset>
         ))}
         <DaftarSingkatan teks={KELOMPOK_MWHO.flatMap((g) => g.kondisi.map((c) => c.label))} />
-        <button type="button" className="ghost" onClick={reset}>Atur ulang</button>
+        <button type="button" className="ghost" onClick={reset}>Kosongkan pilihan</button>
       </div>
       <aside className="result" id="hasil-risiko" aria-live="polite">
-        {hasil ? (
+        {hasil && (
           <>
             <p className="result-label">Klasifikasi</p>
             <p className={`result-num kelas-${hasil.kelas.replace('–', '-')}`}>mWHO 2.0 {hasil.kelas}</p>
@@ -210,8 +212,6 @@ function KalkulatorMWHO() {
               <dd>{hasil.persalinan}</dd>
             </dl>
           </>
-        ) : (
-          <p className="muted">Belum ada kondisi yang dipilih.</p>
         )}
         <details className="result-sumber">
           <summary>Definisi kejadian dan sumber</summary>
