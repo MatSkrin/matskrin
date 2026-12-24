@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 import { TeksRujukan } from '@/components/belajar/Pustaka'
 import { TeksIstilah } from '@/components/Istilah'
 import { perilakuGulir } from '@/lib/utils'
@@ -206,7 +206,7 @@ export default function PanduanKlinis() {
         <div className={`triase-bar ${hasil.triase}`} aria-live="polite">
           <strong>{info.judul}</strong>
           <span>{hasil.alasan.length ? `${hasil.alasan.length} temuan` : 'Belum ada temuan'}</span>
-          <button type="button" className="link" onClick={() => setLangkah(5)}>Lihat hasil →</button>
+          <button type="button" className="link" onClick={() => setLangkah(5)}>Lihat hasil <ArrowRight className="ikon-teks" aria-hidden /></button>
         </div>
       )}
 
@@ -373,8 +373,8 @@ export default function PanduanKlinis() {
       </section>
 
       <div className="step-nav">
-        {langkah > 0 && <button type="button" className="ghost" onClick={() => setLangkah((l) => l - 1)}>← Sebelumnya</button>}
-        {langkah < 5 && <button type="button" className="primary" onClick={() => setLangkah((l) => l + 1)}>Berikutnya →</button>}
+        {langkah > 0 && <button type="button" className="ghost" onClick={() => setLangkah((l) => l - 1)}><ArrowLeft className="ikon-teks" aria-hidden /> Sebelumnya</button>}
+        {langkah < 5 && <button type="button" className="primary" onClick={() => setLangkah((l) => l + 1)}>Berikutnya <ArrowRight className="ikon-teks" aria-hidden /></button>}
       </div>
 
       <details className="acuan sumber">

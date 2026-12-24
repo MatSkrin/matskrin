@@ -1,5 +1,5 @@
 import { MDXProvider } from '@mdx-js/react'
-import { BookOpenText, Check, BookMarked, Flag, ChevronLeft, ChevronRight, List, PanelLeftClose, RotateCcw, Stethoscope, X } from 'lucide-react'
+import { ArrowLeft, BookOpenText, Check, BookMarked, Flag, ChevronLeft, ChevronRight, List, PanelLeftClose, RotateCcw, Stethoscope, X } from 'lucide-react'
 import { Children, useEffect, useState, type ComponentProps } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { gulirKeElemen } from '@/lib/rujukan'
@@ -176,7 +176,7 @@ export default function HalamanPelajaran({
 
         <article className={cn('bab pelajaran', ringkas && 'mode-ringkas')}>
           <Link to="/modul" className="back">
-            ← Daftar modul
+            <ArrowLeft className="ikon-teks" aria-hidden /> Daftar modul
           </Link>
           <p className="eyebrow">
             {bagianDari(meta.nomor) && <>Bagian {bagianDari(meta.nomor)!.nomor} · {bagianDari(meta.nomor)!.judul} · </>}Bab {meta.nomor}

@@ -164,9 +164,6 @@ function DaftarPustaka() {
       aria-labelledby="judul-pustaka"
     >
       <h2 id="judul-pustaka">Daftar pustaka</h2>
-      <p className="tentang-sub">
-        {PUSTAKA.length} rujukan dari {DAFTAR_BAB.length} bab.
-      </p>
       <label className="cari-pustaka">
         <Search aria-hidden />
         <input
@@ -183,11 +180,7 @@ function DaftarPustaka() {
           <p className="pustaka-jumlah" aria-live="polite">
             {hasil.length} dari {PUSTAKA.length} rujukan
           </p>
-          {hasil.length ? (
-            <DaftarRujukan daftar={hasil} />
-          ) : (
-            <p className="muted">Tidak ada rujukan yang cocok.</p>
-          )}
+          {hasil.length > 0 && <DaftarRujukan daftar={hasil} />}
         </>
       ) : (
         <div className="pustaka-grup-wadah">

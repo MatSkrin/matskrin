@@ -96,16 +96,10 @@ export function JantungHamil({ sumber }: { sumber: string }) {
   const id = useId()
   const [mg, setMg] = useState(28)
   const [posisi, setPosisi] = useState<'telentang' | 'miring'>('miring')
-  const [kurangiGerak, setKurangiGerak] = useState(false)
   const [jeda, setJeda] = useState(false)
 
   useEffect(() => {
-    const mq = matchMedia('(prefers-reduced-motion: reduce)')
-    setKurangiGerak(mq.matches)
-    setJeda(mq.matches)
-    const f = () => setKurangiGerak(mq.matches)
-    mq.addEventListener('change', f)
-    return () => mq.removeEventListener('change', f)
+    setJeda(matchMedia('(prefers-reduced-motion: reduce)').matches)
   }, [])
 
   const jalan = !jeda
@@ -226,7 +220,6 @@ export function JantungHamil({ sumber }: { sumber: string }) {
       <p className="catatan">
         Skema potongan koronal. RA/RV: atrium/ventrikel kanan; LA/LV: atrium/ventrikel kiri; Ao: aorta; AP: arteri
         pulmonalis. Vena kava inferior tampak menyempit saat ibu telentang. <TeksSitasi>{sumber}</TeksSitasi>
-        {kurangiGerak && ' Animasi dijeda karena pengaturan perangkat mengurangi gerakan.'}
       </p>
     </figure>
   )

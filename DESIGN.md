@@ -266,7 +266,7 @@ Pil 48px, permukaan + garis, di kanan bawah di atas bilah tab. Versi Daftar Isi 
 ### Don't:
 - **Don't** menampilkan keadaan kosong sebagai data. Bilah progres baru muncul setelah ada subbab yang selesai.
 - **Don't** menampilkan informasi yang sama dua kali dalam satu layar.
-- **Don't** menulis kalimat yang menjelaskan cara memakai tampilan ("Ketuk gambar untuk…", "Pilih kelas"). Buat kontrolnya jelas sendiri; teks hanya untuk isi klinis, batasan, privasi, atau alasan kontrol nonaktif.
+- **Don't** menjelaskan antarmuka dengan kalimat (acuan: skill `stop-describing-ui`). Jangan menulis deskripsi fitur, cara memakai kontrol, cara kerja sistem, atau "belum ada…" yang sudah terlihat. Pakai kata kerja spesifik pada tombol dan ikon, bukan karakter panah. Dipertahankan: peringatan klinis, sumber, privasi data pasien, dan alasan kontrol nonaktif.
 - **Don't** menambah aksen kedua atau gradasi dekoratif.
 - **Don't** memakai merah, kuning, atau hijau triase di luar penanda bahaya, dan jangan memakai merah logo (#ff4949) di antarmuka.
 - **Don't** memberi bayangan pada kartu.

@@ -74,7 +74,6 @@ export function Kuis({ soal }: { soal: Soal[] }) {
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <p className="m-0 text-sm text-muted">
           Skor: <b className="text-ink">{benar}</b> / {soal.length}
-          {dijawab.length < soal.length && ` · ${soal.length - dijawab.length} soal belum dijawab`}
         </p>
         {dijawab.length > 0 && (
           <Button variant="ghost" size="sm" onClick={ulangKuis}>
